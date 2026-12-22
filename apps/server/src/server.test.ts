@@ -106,6 +106,10 @@ describe("SPA static serving", () => {
       "/api#missing",
       "/health/details#missing",
       "/terminal#missing",
+      "/api%2Fmissing",
+      "/api%252Fmissing",
+      "/api%2Fmissing%23x",
+      "/.env%23x",
     ]) {
       const response = await sendRawHttpRequest(port, rawGet(protectedPath));
 
