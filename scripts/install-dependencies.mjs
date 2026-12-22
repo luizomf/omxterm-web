@@ -48,16 +48,6 @@ const APPROVED_LIFECYCLE_PACKAGES = [
     action: 'verify-prebuilt',
   },
   {
-    lockPath: 'node_modules/playwright/node_modules/fsevents',
-    name: 'fsevents',
-    version: '2.3.2',
-    integrity:
-      'sha512-xiqMQR4xAeHTuB9uWm+fFRcIOgKBMiOBP+eXiyT7jsgVCq1bkVygt00oASowB7EdtpOHaaPgKt812P9ab+DDKA==',
-    optional: true,
-    lifecycle: {},
-    action: 'verify-prebuilt',
-  },
-  {
     lockPath: 'node_modules/ssh2',
     name: 'ssh2',
     version: '1.17.0',

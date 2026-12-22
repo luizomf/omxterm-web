@@ -106,6 +106,11 @@ describe("SPA static serving", () => {
       "/api#missing",
       "/health/details#missing",
       "/terminal#missing",
+      "/api%2Fmissing",
+      "/api%252Fmissing",
+      "/api%2Fmissing%23x",
+      "/%2561pi#missing",
+      "/.env%23x",
     ]) {
       const response = await sendRawHttpRequest(port, rawGet(protectedPath));
 
@@ -113,7 +118,11 @@ describe("SPA static serving", () => {
       expect(response).not.toContain(SYNTHETIC_SPA_INDEX);
     }
 
-    for (const clientPath of ["/connect#confirm", "/api%23missing"]) {
+    for (const clientPath of [
+      "/connect#confirm",
+      "/api%23missing",
+      "/api%3Fmissing",
+    ]) {
       const clientFallback = await sendRawHttpRequest(
         port,
         rawGet(clientPath),

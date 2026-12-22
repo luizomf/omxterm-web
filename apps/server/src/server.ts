@@ -465,11 +465,21 @@ export async function createOmxtermServer(
       root: config.webRoot,
       dotfiles: "deny",
       allowedPath: (pathname, _root, request) => {
-        const policyPath = decodeRequestPathname(pathname);
+        // The plugin passes the pathname already decoded, so a "#" or "?" in it
+        // may be data (%23, %3F). Only the raw request URL can be split there.
+        const policyPath = normalizePolicyPathname(pathname);
+        // The plugin decoded once and the policy decodes again: match that here.
+        const decodedOnce = decodeRequestPathname(request.url);
+        const requestPath =
+          decodedOnce === undefined
+            ? undefined
+            : normalizePolicyPathname(decodedOnce);
         const allowed =
           policyPath !== undefined &&
+          requestPath !== undefined &&
           !hasHiddenPathSegment(policyPath) &&
-          !isReservedServerPath(policyPath);
+          !isReservedServerPath(policyPath) &&
+          !isReservedServerPath(requestPath);
         if (!allowed) deniedStaticRequests.add(request);
         return allowed;
       },

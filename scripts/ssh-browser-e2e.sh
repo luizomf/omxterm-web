@@ -160,7 +160,8 @@ if ! chmod 0700 "${WORK}"; then
   echo "ssh-browser-e2e.sh: could not restrict temporary work directory permissions" >&2
   exit 1
 fi
-WORK_MODE="$(stat -f '%Lp' "${WORK}" 2>/dev/null || stat -c '%a' "${WORK}" 2>/dev/null)"
+# GNU first: GNU stat prints filesystem details for `-f` before it fails.
+WORK_MODE="$(stat -c '%a' "${WORK}" 2>/dev/null || stat -f '%Lp' "${WORK}" 2>/dev/null)"
 if ! [[ "${WORK_MODE}" =~ ^0?700$ ]]; then
   echo "ssh-browser-e2e.sh: temporary work directory permissions are not 0700" >&2
   exit 1

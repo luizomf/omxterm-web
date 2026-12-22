@@ -119,6 +119,11 @@ run_preparation_failure() {
     echo "ssh-browser-e2e-preparation.test.sh: ${failure} unexpectedly succeeded" >&2
     exit 1
   fi
+  if [ "${failure}" != 'mode-verification' ] \
+    && grep -q 'permissions are not 0700' "${output}"; then
+    echo "ssh-browser-e2e-preparation.test.sh: ${failure} stopped at the mode check instead" >&2
+    exit 1
+  fi
   if [ -f "${case_root}/created-work.log" ]; then
     local created_work
     created_work="$(cat "${case_root}/created-work.log")"
