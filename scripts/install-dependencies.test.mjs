@@ -62,7 +62,8 @@ try {
     { cwd: packageSource },
   );
   assert.equal(packed.status, 0, packed.stderr);
-  const tarballName = JSON.parse(packed.stdout)[0].filename;
+  // npm 12 keys the result by package name; older versions return an array.
+  const tarballName = Object.values(JSON.parse(packed.stdout))[0].filename;
   await writeFile(
     path.join(fixture, 'package.json'),
     `${JSON.stringify(
