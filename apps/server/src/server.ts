@@ -468,7 +468,12 @@ export async function createOmxtermServer(
         // The plugin passes the pathname already decoded, so a "#" or "?" in it
         // may be data (%23, %3F). Only the raw request URL can be split there.
         const policyPath = normalizePolicyPathname(pathname);
-        const requestPath = decodeRequestPathname(request.url);
+        // The plugin decoded once and the policy decodes again: match that here.
+        const decodedOnce = decodeRequestPathname(request.url);
+        const requestPath =
+          decodedOnce === undefined
+            ? undefined
+            : normalizePolicyPathname(decodedOnce);
         const allowed =
           policyPath !== undefined &&
           requestPath !== undefined &&
